@@ -1,0 +1,43 @@
+@startuml
+' LAB 9 - Diagramme de classe UML simplifie (etape 21)
+class Category {
+  id : bigint
+  name : string <<unique>>
+  description : text
+}
+class Product {
+  id : bigint
+  category_id : FK
+  name : string
+  price : decimal(8,2)
+  stock : int
+  description : text
+}
+class Client {
+  id : bigint
+  first_name : string
+  last_name : string
+  email : string <<unique>>
+  phone : string
+  address : text
+}
+class Order {
+  id : bigint
+  client_id : FK
+  total_amount : decimal(10,2)
+  status : enum
+}
+class OrderItem {
+  id : bigint
+  order_id : FK
+  product_id : FK
+  quantity : int
+  unit_price : decimal(8,2)
+}
+
+Category "1" -- "0..*" Product : hasMany / belongsTo
+Client "1" -- "0..*" Order : hasMany / belongsTo
+Order "1" -- "1..*" OrderItem : hasMany / belongsTo
+Product "1" -- "0..*" OrderItem : belongsTo
+Order "0..*" .. "0..*" Product : N-M via order_items
+@enduml
